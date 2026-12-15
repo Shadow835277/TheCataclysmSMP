@@ -1,0 +1,32 @@
+name: Compilar Cataclysm SMP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compilar plugin
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Guardar archivos JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cataclysm-SMP
+          path: build/libs/*.jar
